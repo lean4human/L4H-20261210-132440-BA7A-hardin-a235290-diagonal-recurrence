@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first sequence index has two rows and two columns. The first left recurrence index has thirteen of each.",
+      "clause": "indexed-square",
+      "conclusion": "Each assignment of allowed entries to distinct indexed cells describes one candidate square.",
+      "definitions": "The ordered product of two Fin (n + 1) types indexes rows and columns. The codomain Fin (3 + 1) gives exactly 0 through 3.",
+      "dependencies": "The grid uses Mathlib Fin and ordinary product and function types for rows, columns and entries.",
+      "hypotheses": "The square shape and entry alphabet are built into the function type for each candidate array.",
+      "nonvacuity": "The grid type permits all indexed assignments and the first listed count, 40, includes legal squares.",
+      "quantifiers": "The size parameter is natural and the target ranges over every n at least twelve.",
+      "scope_and_credit": "Hardin specifies this array family in the A235290 NAME. The diagonal of A235301 has this square shape.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one there is one block. At the last upper-left index, succ reaches the last row and column of the grid.",
+      "clause": "block-rule",
+      "conclusion": "The entries are cast to integers. Int.natAbs then sets the absolute difference between u+z and v+w equal to three.",
+      "definitions": "The castSucc and succ indices select each coordinate and its immediate successor, giving the four consecutive cells.",
+      "dependencies": "The block test uses integer addition and subtraction followed by Mathlib Int.natAbs.",
+      "hypotheses": "On the fixed grid, the absolute difference condition is imposed on every contiguous two-by-two block.",
+      "nonvacuity": "A square with rows (3,0) and (0,0) satisfies the local rule at index one. The all-zero square fails it.",
+      "quantifiers": "For each candidate array the predicate ranges over every pair of upper-left indices r and c in Fin n.",
+      "scope_and_credit": "The local rule comes from the A235290 NAME. The frozen assumptions explicitly display both diagonal sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first term counts two-by-two arrays. The eleventh lag at left index twelve reaches that first term.",
+      "clause": "count",
+      "conclusion": "The result counts position-sensitive arrays and is cast to an integer at each term of the recurrence.",
+      "definitions": "Nat.card counts the finite subtype of hardinA235290Grid n on which hardinA235290Legal holds.",
+      "dependencies": "The count uses Mathlib Nat.card and depends on the frozen grid and all-block predicate.",
+      "hypotheses": "The subtype imposes the entry alphabet through its carrier and the contiguous-block rule through its predicate.",
+      "nonvacuity": "The functions have finite domain and range. The first OEIS term, 40, gives a nonempty legal subtype at index one.",
+      "quantifiers": "For each positive sequence index the count includes every indexed square satisfying the all-block predicate.",
+      "scope_and_credit": "Hardin identifies the square sequence as the diagonal of A235301. Both side parameters here equal n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to twelve, the lag indices run from eleven down to one. At eleven, lag eleven would reach zero.",
+      "clause": "index-bound",
+      "conclusion": "The statement requires the identity at every left index having a full window of offset-one terms.",
+      "definitions": "The OEIS offset is 1,1, with first index one. The largest lag in the displayed formula is eleven.",
+      "dependencies": "The first full window follows from the offset and largest lag by arithmetic on the natural indices.",
+      "hypotheses": "The antecedent 12 ≤ n ensures n minus each lag is at least one, and natural subtraction therefore agrees with ordinary subtraction.",
+      "nonvacuity": "The value twelve satisfies the antecedent, and every larger natural number gives another admissible index.",
+      "quantifiers": "The binder ranges over all natural n with inclusive bound 12 ≤ n, so it covers every full lag window.",
+      "scope_and_credit": "The inclusive lower bound follows from the OEIS OFFSET and FORMULA and is explicit in the problem archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At left index twelve the right-hand side starts at a(11) and ends at a(1), which are both in the original sequence.",
+      "clause": "integer-identity",
+      "conclusion": "The signed integer equality uses lags 1 through 11 with coefficients 4, 23, -92, -200, 800, 820, -3280, -1584, 6336, 1152 and -4608 in order.",
+      "definitions": "Every count is cast to the integers. The term at n minus k counts squares with both sides equal to n minus k plus one.",
+      "dependencies": "A235301 records the common axial recurrence used in computing the empirical formula. The fixed Lean theorem derives the square identity with only the bound on n in its public type.",
+      "hypotheses": "The sole recurrence antecedent is the full-window bound. The block rule is internal to the counted subtype.",
+      "nonvacuity": "This equality constrains a fixed square count on an infinite domain beginning at twelve.",
+      "quantifiers": "For every natural n at least twelve, the identity compares the literal square count to all eleven lagged counts.",
+      "scope_and_credit": "Hardin supplied the empirical formula in OEIS A235290. TrureTuring supplied the later formal proof of that square identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "70bcace7ad812e415a7593d0f0e09ce4ed462f035f42fe51cfb08e7ebdda9808",
+  "repository": "lean4human/L4H-20261210-132440-BA7A-hardin-a235290-diagonal-recurrence",
+  "reviewer_operation": "site-review-7PgD59QVeyfmdaw9t8SSIigBF2EzLD8AKIfYd_zhvd8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean target cover the indexed square shape and entry alphabet, the contiguous-block rule, the literal count, the lower index bound, and the eleven signed terms in the integer equality. The A235290 name, comment, offset and formula identify these data. A235301 records the axial hypothesis used to compute the empirical diagonal formula. The problem archive fixes that equality for the literal square counts at every full-window index.",
+  "source_digest": "01586047093c6e28f6767c480a2517b2bb1664cbd7d121bb268fe0eb1edc55d1",
+  "target_id": "proposition"
+}

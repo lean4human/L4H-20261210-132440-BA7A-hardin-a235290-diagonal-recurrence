@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the indexed $(n+1)\\times(n+1)$ arrays with entries in $\\{0,1,2,3\\}$",
+      "id": "indexed-square",
+      "lean_fragment": "abbrev hardinA235290Grid (n : ℕ) := Fin (n + 1) × Fin (n + 1) → Fin (3 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a contiguous block with top row $(u,v)$ and bottom row $(w,z)$, the condition is $\\lvert(u+z)-(v+w)\\rvert=3$.",
+      "id": "block-rule",
+      "lean_fragment": "def hardinA235290Legal {n : ℕ} (a : hardinA235290Grid n) : Prop :=\n  ∀ (r c : Fin n),\n    Int.natAbs\n      (((a (r.castSucc, c.castSucc)).val : ℤ) + ((a (r.succ, c.succ)).val : ℤ) -\n        (((a (r.castSucc, c.succ)).val : ℤ) + ((a (r.succ, c.castSucc)).val : ℤ))) = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the indexed $(n+1)\\times(n+1)$ arrays with entries in $\\{0,1,2,3\\}$ in which every contiguous $2\\times 2$ block has diagonal and antidiagonal sums whose difference has absolute value $3$.",
+      "id": "count",
+      "lean_fragment": "noncomputable def hardinA235290Count (n : ℕ) : ℕ :=\n  Nat.card {a : hardinA235290Grid n // hardinA235290Legal a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $n=1$, so $n=12$ is the first left index for which all eleven lagged terms are defined.",
+      "id": "index-bound",
+      "lean_fragment": "∀ (n : ℕ), 12 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following recurrence valid over the integers for every $n\\ge 12$?\n\n$$\n\\begin{aligned}\na(n)={}&4a(n-1)+23a(n-2)-92a(n-3)-200a(n-4)\\\\\n&+800a(n-5)+820a(n-6)-3280a(n-7)-1584a(n-8)\\\\\n&+6336a(n-9)+1152a(n-10)-4608a(n-11).\n\\end{aligned}\n$$",
+      "id": "integer-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 12 ≤ n →\n    (hardinA235290Count n : ℤ) =\n      4 * (hardinA235290Count (n - 1) : ℤ) + 23 * (hardinA235290Count (n - 2) : ℤ) -\n      92 * (hardinA235290Count (n - 3) : ℤ) - 200 * (hardinA235290Count (n - 4) : ℤ) +\n      800 * (hardinA235290Count (n - 5) : ℤ) + 820 * (hardinA235290Count (n - 6) : ℤ) -\n      3280 * (hardinA235290Count (n - 7) : ℤ) - 1584 * (hardinA235290Count (n - 8) : ℤ) +\n      6336 * (hardinA235290Count (n - 9) : ℤ) + 1152 * (hardinA235290Count (n - 10) : ℤ) -\n      4608 * (hardinA235290Count (n - 11) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b83010adb87b366633f7e6dd10eb71d9da223353",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the literal square count and a signed recurrence that determines every later count from the first eleven when proved.",
+      "credit": "R. H. Hardin supplied the empirical formula in OEIS A235290. The later theorem hardin_a235290 is due to the TrureTuring contributors.",
+      "motivation": "Hardin’s constant-stress arrays give a square counting sequence along the diagonal of the A235301 rectangle table.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the indexed $(n+1)\\times(n+1)$ arrays with entries in $\\{0,1,2,3\\}$ in which every contiguous $2\\times 2$ block has diagonal and antidiagonal sums whose difference has absolute value $3$.\n\nIs the following recurrence valid over the integers for every $n\\ge 12$?\n\n$$\n\\begin{aligned}\na(n)={}&4a(n-1)+23a(n-2)-92a(n-3)-200a(n-4)\\\\\n&+800a(n-5)+820a(n-6)-3280a(n-7)-1584a(n-8)\\\\\n&+6336a(n-9)+1152a(n-10)-4608a(n-11).\n\\end{aligned}\n$$",
+      "title": "Hardin’s conjecture on the eleven-lag recurrence for OEIS A235290"
+    },
+    "zh": {
+      "contribution": "冻结命题按位置计算合法方阵并固定十一项带符号递推。等式成立时，前十一项可递推出后续各项。",
+      "credit": "R. H. Hardin 在 OEIS A235290 给出经验公式。TrureTuring 团队后来以定理 hardin_a235290 证明该恒等式。",
+      "motivation": "Hardin 的恒定应力数组构成 A235301 矩形计数表。沿表的对角线可得到 A235290 的方阵计数。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $(n+1)\\times(n+1)$ 数组的个数。数组各项取自 $\\{0,1,2,3\\}$，且每个连续的 $2\\times 2$ 子块中，主对角线元素和与副对角线元素和之差的绝对值均为 $3$。计数时区分行和列的位置。\n\n下列整数递推等式是否对每个 $n\\ge 12$ 成立？\n\n$$\n\\begin{aligned}\na(n)={}&4a(n-1)+23a(n-2)-92a(n-3)-200a(n-4)\\\\\n&+800a(n-5)+820a(n-6)-3280a(n-7)-1584a(n-8)\\\\\n&+6336a(n-9)+1152a(n-10)-4608a(n-11).\n\\end{aligned}\n$$",
+      "title": "Hardin 关于 OEIS A235290 的十一阶递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-132440-BA7A-hardin-a235290-diagonal-recurrence",
+  "review_scope": {
+    "boundary_cases": "The sequence starts at one. The first left index is twelve, where lag eleven gives one and every other lag remains positive.",
+    "correspondence": {
+      "conclusion": "The square count equals the displayed linear combination of eleven lagged counts over the integers.",
+      "correspondence": "The frozen README and Lean target agree on the grid, alphabet, absolute block test, count, admissible index and all signed lag coefficients.",
+      "definitions": "Use indexed square functions with alphabet zero through three and count those meeting the absolute diagonal-difference rule in every contiguous block.",
+      "hypotheses": "The square count is fixed by its definition. The recurrence uses the inclusive full-window bound that the left index is at least twelve.",
+      "reviewer": "site-review-7PgD59QVeyfmdaw9t8SSIigBF2EzLD8AKIfYd_zhvd8",
+      "scope": "The archive fixes the empirical square identity. A235301 records the axial recurrence used to compute it and has its own problem coordinate.",
+      "source_statement": "OEIS A235290 labels the exact eleven-lag identity empirical and identifies the A235301 diagonal."
+    },
+    "dependencies": "The target imports Mathlib. The TrureTuring theorem uses a proved axial recurrence internally and its public hypothesis bounds n from below by twelve.",
+    "domains": "Array coordinates and lag indices are natural numbers. The entry alphabet is Fin 4. Diagonal subtraction and the recurrence use integers.",
+    "nonvacuity": "There are infinitely many eligible recurrence indices. At index one a square with rows (3,0) and (0,0) is legal.",
+    "preparer": "site-publication-b83010adb87b366633f7e6dd10eb71d9da223353",
+    "reviewer": "site-review-7PgD59QVeyfmdaw9t8SSIigBF2EzLD8AKIfYd_zhvd8",
+    "source_sha256": "01586047093c6e28f6767c480a2517b2bb1664cbd7d121bb268fe0eb1edc55d1",
+    "target_digest": "6c7eedfa5fe5d809251868989f5fcb69f125f04fd919eaadf159b3c52bf306d6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A235290 (bibkey hardin2014a235290), FORMULA, the line beginning “Empirical: a(n) = 4*a(n-1)”. The sequence name gives the block rule, OFFSET is 1,1, and COMMENTS identifies the diagonal of A235301.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin proposed the signed recurrence in A235290. TrureTuring’s Theorem 1.1 proves that exact identity for every natural index at least 12 in hardin_a235290 at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "b83010adb87b366633f7e6dd10eb71d9da223353",
+    "sha256": "01586047093c6e28f6767c480a2517b2bb1664cbd7d121bb268fe0eb1edc55d1"
+  },
+  "source_digest": "01586047093c6e28f6767c480a2517b2bb1664cbd7d121bb268fe0eb1edc55d1",
+  "sources": {
+    "README.md": {
+      "sha256": "01586047093c6e28f6767c480a2517b2bb1664cbd7d121bb268fe0eb1edc55d1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Indexed square arrays with side length n + 1 and entries from zero through three. -/\nabbrev hardinA235290Grid (n : ℕ) := Fin (n + 1) × Fin (n + 1) → Fin (3 + 1)\n\n/-- The two diagonal sums differ by three in every contiguous two-by-two block. -/\ndef hardinA235290Legal {n : ℕ} (a : hardinA235290Grid n) : Prop :=\n  ∀ (r c : Fin n),\n    Int.natAbs\n      (((a (r.castSucc, c.castSucc)).val : ℤ) + ((a (r.succ, c.succ)).val : ℤ) -\n        (((a (r.castSucc, c.succ)).val : ℤ) + ((a (r.succ, c.castSucc)).val : ℤ))) = 3\n\nnoncomputable def hardinA235290Count (n : ℕ) : ℕ :=\n  Nat.card {a : hardinA235290Grid n // hardinA235290Legal a}\n\n/-- The signed eleven-lag recurrence in OEIS A235290, with indices starting at one. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 12 ≤ n →\n    (hardinA235290Count n : ℤ) =\n      4 * (hardinA235290Count (n - 1) : ℤ) + 23 * (hardinA235290Count (n - 2) : ℤ) -\n      92 * (hardinA235290Count (n - 3) : ℤ) - 200 * (hardinA235290Count (n - 4) : ℤ) +\n      800 * (hardinA235290Count (n - 5) : ℤ) + 820 * (hardinA235290Count (n - 6) : ℤ) -\n      3280 * (hardinA235290Count (n - 7) : ℤ) - 1584 * (hardinA235290Count (n - 8) : ℤ) +\n      6336 * (hardinA235290Count (n - 9) : ℤ) + 1152 * (hardinA235290Count (n - 10) : ℤ) -\n      4608 * (hardinA235290Count (n - 11) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "6c7eedfa5fe5d809251868989f5fcb69f125f04fd919eaadf159b3c52bf306d6"
+  },
+  "target_id": "proposition"
+}

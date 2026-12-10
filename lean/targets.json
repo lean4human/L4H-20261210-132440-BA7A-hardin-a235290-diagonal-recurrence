@@ -24,6 +24,30 @@
           "value": "这一等式可从最初十一项方阵计数递推出 $a(12)$ 起的所有项。下标每往回一步，方阵的行数和列数都减一。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence starts at one. The first left index is twelve, where lag eleven gives one and every other lag remains positive.",
+        "correspondence": {
+          "conclusion": "The square count equals the displayed linear combination of eleven lagged counts over the integers.",
+          "correspondence": "The frozen README and Lean target agree on the grid, alphabet, absolute block test, count, admissible index and all signed lag coefficients.",
+          "definitions": "Use indexed square functions with alphabet zero through three and count those meeting the absolute diagonal-difference rule in every contiguous block.",
+          "hypotheses": "The square count is fixed by its definition. The recurrence uses the inclusive full-window bound that the left index is at least twelve.",
+          "reviewer": "site-review-7PgD59QVeyfmdaw9t8SSIigBF2EzLD8AKIfYd_zhvd8",
+          "scope": "The archive fixes the empirical square identity. A235301 records the axial recurrence used to compute it and has its own problem coordinate.",
+          "source_statement": "OEIS A235290 labels the exact eleven-lag identity empirical and identifies the A235301 diagonal."
+        },
+        "dependencies": "The target imports Mathlib. The TrureTuring theorem uses a proved axial recurrence internally and its public hypothesis bounds n from below by twelve.",
+        "domains": "Array coordinates and lag indices are natural numbers. The entry alphabet is Fin 4. Diagonal subtraction and the recurrence use integers.",
+        "evidence": {
+          "audit_sha256": "70a1b5aa0328e009d21512f3e255cb9234eb2e560578a2047beac00c76ff6ffc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "70bcace7ad812e415a7593d0f0e09ce4ed462f035f42fe51cfb08e7ebdda9808"
+        },
+        "nonvacuity": "There are infinitely many eligible recurrence indices. At index one a square with rows (3,0) and (0,0) is legal.",
+        "preparer": "site-publication-b83010adb87b366633f7e6dd10eb71d9da223353",
+        "reviewer": "site-review-7PgD59QVeyfmdaw9t8SSIigBF2EzLD8AKIfYd_zhvd8",
+        "source_sha256": "01586047093c6e28f6767c480a2517b2bb1664cbd7d121bb268fe0eb1edc55d1",
+        "target_digest": "6c7eedfa5fe5d809251868989f5fcb69f125f04fd919eaadf159b3c52bf306d6"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "b83010adb87b366633f7e6dd10eb71d9da223353",
         "sha256": "01586047093c6e28f6767c480a2517b2bb1664cbd7d121bb268fe0eb1edc55d1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6c7eedfa5fe5d809251868989f5fcb69f125f04fd919eaadf159b3c52bf306d6"
     }
   }
