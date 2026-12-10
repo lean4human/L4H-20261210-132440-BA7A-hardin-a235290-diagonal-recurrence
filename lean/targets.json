@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-132440-BA7A-hardin-a235290-diagonal-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the indexed $(n+1)\\times(n+1)$ arrays with entries in $\\{0,1,2,3\\}$ in which every contiguous $2\\times 2$ block has diagonal and antidiagonal sums whose difference has absolute value $3$.\n\nIs the following recurrence valid over the integers for every $n\\ge 12$?\n\n$$\n\\begin{aligned}\na(n)={}&4a(n-1)+23a(n-2)-92a(n-3)-200a(n-4)\\\\\n&+800a(n-5)+820a(n-6)-3280a(n-7)-1584a(n-8)\\\\\n&+6336a(n-9)+1152a(n-10)-4608a(n-11).\n\\end{aligned}\n$$",
+          "title": "Hardin’s conjecture on the eleven-lag recurrence for OEIS A235290",
+          "value": "The identity determines every count from $a(12)$ onward from the first eleven square counts. Each step back in the sequence reduces both dimensions of the array."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $(n+1)\\times(n+1)$ 数组的个数。数组各项取自 $\\{0,1,2,3\\}$，且每个连续的 $2\\times 2$ 子块中，主对角线元素和与副对角线元素和之差的绝对值均为 $3$。计数时区分行和列的位置。\n\n下列整数递推等式是否对每个 $n\\ge 12$ 成立？\n\n$$\n\\begin{aligned}\na(n)={}&4a(n-1)+23a(n-2)-92a(n-3)-200a(n-4)\\\\\n&+800a(n-5)+820a(n-6)-3280a(n-7)-1584a(n-8)\\\\\n&+6336a(n-9)+1152a(n-10)-4608a(n-11).\n\\end{aligned}\n$$",
+          "title": "Hardin 关于 OEIS A235290 的十一阶递推猜想",
+          "value": "这一等式可从最初十一项方阵计数递推出 $a(12)$ 起的所有项。下标每往回一步，方阵的行数和列数都减一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A235290 (bibkey hardin2014a235290), FORMULA, the line beginning “Empirical: a(n) = 4*a(n-1)”. The sequence name gives the block rule, OFFSET is 1,1, and COMMENTS identifies the diagonal of A235301.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin proposed the signed recurrence in A235290. TrureTuring’s Theorem 1.1 proves that exact identity for every natural index at least 12 in hardin_a235290 at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "b83010adb87b366633f7e6dd10eb71d9da223353",
+        "sha256": "01586047093c6e28f6767c480a2517b2bb1664cbd7d121bb268fe0eb1edc55d1"
+      },
+      "state": "preparing",
+      "target_digest": "6c7eedfa5fe5d809251868989f5fcb69f125f04fd919eaadf159b3c52bf306d6"
+    }
+  }
 }
